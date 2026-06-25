@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedro Silva — Portfólio de Projetos</title>
+<meta name="description" content="Portfólio de projetos de Pedro Silva — Project Manager especializado em ITSM, ESM, Infraestrutura e Hiperconvergência.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fafaf9;--bg2:#f5f5f4;--bg3:#e7e5e4;--text:#1c1917;--text2:#57534e;--text3:#a8a29e;--border:#e7e5e4;--border2:#d6d3d1;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--green:#1D9E75;--green-bg:#E1F5EE;--green-text:#085041;--amber:#EF9F27;--amber-bg:#FAEEDA;--amber-text:#854F0B;--purple:#7F77DD;--purple-bg:#EEEDFE;--purple-text:#3C3489;--red:#E24B4A;--red-bg:#FCEBEB;--red-text:#791F1F;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0a09;--bg2:#1c1917;--bg3:#292524;--text:#fafaf9;--text2:#a8a29e;--text3:#78716c;--border:#292524;--border2:#3f3f46;--green-bg:#085041;--green-text:#9FE1CB;--amber-bg:#633806;--amber-text:#FAC775;--purple-bg:#3C3489;--purple-text:#CECBF6;--red-bg:#501313;--red-text:#F7C1C1}}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh}
+.container{max-width:720px;margin:0 auto;padding:2rem 1.5rem}
+.hero{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:18px;color:var(--green-text);flex-shrink:0}
+.hero h1{font-size:24px;font-weight:500}
+.hero .role{font-size:13px;color:var(--text2);font-family:var(--mono);margin-top:2px}
+.bio{font-size:14px;color:var(--text2);margin-bottom:2rem;line-height:1.7}
+.save-indicator{font-size:11px;color:var(--text3);font-family:var(--mono);margin-left:auto;opacity:0;transition:opacity .3s}
+.save-indicator.show{opacity:1}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.metric{background:var(--bg2);border-radius:8px;padding:14px 16px}
+.metric-label{font-size:11px;color:var(--text3);font-family:var(--mono);margin-bottom:4px;display:flex;align-items:center;gap:5px}
+.metric-label .dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.metric-val{font-size:22px;font-weight:500}
+.filters{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.filters button{font-size:12px;font-family:var(--mono);padding:5px 12px;border-radius:6px;cursor:pointer;border:0.5px solid var(--border);background:transparent;color:var(--text3);transition:all .15s}
+.filters button.active{border-color:var(--border2);background:var(--bg2);color:var(--text)}
+.filters button:hover{border-color:var(--border2)}
+.company-header{border-bottom:0.5px solid var(--border);margin-bottom:20px;padding-bottom:4px;display:flex;align-items:center;gap:8px}
+.company-header h2{font-size:16px;font-weight:500}
+.company-header .count{font-size:12px;color:var(--text3);font-weight:400}
+.company-header.arcos{margin-top:32px}
+.pillar{margin-bottom:20px}
+.pillar-header{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;cursor:pointer;padding:8px 0;font-family:var(--sans);text-align:left;color:var(--text)}
+.pillar-tag{font-size:11px;font-family:var(--mono);padding:3px 10px;border-radius:6px;font-weight:500}
+.pillar-count{font-size:13px;color:var(--text3)}
+.pillar-arrow{margin-left:auto;font-size:14px;color:var(--text3);transition:transform .15s;display:inline-block}
+.pillar-arrow.collapsed{transform:rotate(-90deg)}
+.cards{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:var(--border2)}
+.card-top{display:flex;align-items:center;justify-content:space-between}
+.card-name{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.status-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.status-label{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.card-arrow{font-size:13px;color:var(--text3);margin-left:4px;transition:transform .15s;display:inline-block}
+.card-arrow.open{transform:rotate(180deg)}
+.card-detail{margin-top:12px;padding-top:12px;border-top:0.5px solid var(--border)}
+.field-label{font-size:12px;color:var(--text3);font-family:var(--mono);display:block;margin-bottom:4px}
+.status-btns{display:flex;gap:4px;margin-bottom:10px}
+.status-btn{font-size:11px;font-family:var(--mono);padding:4px 10px;border-radius:6px;cursor:pointer;border:0.5px solid var(--border);background:transparent;color:var(--text3);display:flex;align-items:center;gap:5px;transition:all .15s}
+.status-btn.active{border-color:var(--border2);background:var(--bg2);color:var(--text)}
+.scope-input{width:100%;min-height:80px;font-size:13px;line-height:1.6;font-family:var(--sans);resize:vertical;padding:10px 12px;border-radius:8px;border:0.5px solid var(--border);background:var(--bg2);color:var(--text)}
+.scope-input:focus{outline:none;border-color:var(--border2)}
+.card-actions{margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);display:flex;justify-content:flex-end}
+.remove-btn{font-size:11px;font-family:var(--mono);padding:5px 12px;border-radius:6px;cursor:pointer;border:0.5px solid;border-color:var(--red);background:transparent;color:var(--red-text);transition:all .15s}
+.remove-btn:hover{background:var(--red-bg)}
+.add-row{display:flex;gap:8px;align-items:center;padding:10px 0}
+.add-input{flex:1;font-size:13px;padding:8px 12px;border-radius:8px;border:0.5px solid var(--border2);background:var(--bg2);color:var(--text);font-family:var(--sans)}
+.add-input:focus{outline:none;border-color:var(--text3)}
+.add-confirm{font-size:12px;padding:8px 14px;border-radius:8px;cursor:pointer;border:0.5px solid var(--border2);background:var(--bg2);color:var(--text);font-family:var(--sans)}
+.add-cancel{font-size:12px;padding:8px 10px;border-radius:8px;cursor:pointer;border:0.5px solid var(--border);background:transparent;color:var(--text3);font-family:var(--sans)}
+.add-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px;border-radius:var(--radius);cursor:pointer;border:0.5px dashed var(--border);background:transparent;color:var(--text3);font-size:12px;font-family:var(--mono);transition:border-color .15s}
+.add-btn:hover{border-color:var(--border2);color:var(--text2)}
+.confirm-bar{background:var(--red-bg);border:0.5px solid;border-color:var(--red);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.confirm-bar p{font-size:13px;color:var(--red-text)}
+.confirm-bar p strong{font-weight:500}
+.confirm-bar .btns{display:flex;gap:6px;flex-shrink:0}
+.confirm-bar .btn-del{font-size:12px;padding:6px 14px;border-radius:6px;cursor:pointer;border:0.5px solid;border-color:var(--red);background:var(--red-bg);color:var(--red-text);font-weight:500;font-family:var(--sans)}
+.confirm-bar .btn-cancel{font-size:12px;padding:6px 14px;border-radius:6px;cursor:pointer;border:0.5px solid var(--border);background:transparent;color:var(--text2);font-family:var(--sans)}
+.highlight-tag{font-size:11px;font-family:var(--mono);padding:2px 8px;border-radius:6px;font-weight:500;flex-shrink:0}
+.period{margin-top:8px;font-size:12px;color:var(--text3);font-family:var(--mono)}
+.footer{text-align:center;margin-top:32px;padding-top:16px;border-top:0.5px solid var(--border)}
+.footer p{font-size:12px;color:var(--text3);font-family:var(--mono)}
+@media(max-width:600px){.metrics{grid-template-columns:1fr 1fr}.container{padding:1.5rem 1rem}.hero h1{font-size:20px}.avatar{width:44px;height:44px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="container" id="app"></div>
+<script>
+const STORAGE_KEY="portfolio-v4";
+const PILLAR_META={veeam:{label:"Veeam",bg:"var(--green-bg)",color:"var(--green-text)"},citrix:{label:"Citrix",bg:"var(--purple-bg)",color:"var(--purple-text)"},nutanix:{label:"Nutanix",bg:"#E6F1FB",color:"#0C447C"},freshworks:{label:"Freshworks",bg:"var(--amber-bg)",color:"var(--amber-text)"},inauguracoes:{label:"Inaugurações",bg:"#FAECE7",color:"#993C1D"}};
+const STATUS=[{v:"done",l:"Concluído",c:"var(--green)"},{v:"active",l:"Em andamento",c:"var(--amber)"},{v:"planned",l:"Planejamento",c:"var(--purple)"}];
+const INITIAL={populos:{veeam:[{id:"v1",name:"Banco John Deere",scope:"",status:"done"},{id:"v2",name:"Yamaha Plano de Ação F2",scope:"",status:"done"},{id:"v3",name:"Tamoios (Vault)",scope:"",status:"done"},{id:"v6",name:"Tamoios",scope:"",status:"done"},{id:"v4",name:"Sodexo",scope:"",status:"done"},{id:"v5",name:"Trinus",scope:"",status:"done"}],citrix:[{id:"c1",name:"Natura",scope:"",status:"done"},{id:"c2",name:"Braskem",scope:"",status:"active"},{id:"c3",name:"NeoEnergia Global",scope:"",status:"active"},{id:"c4",name:"Bocom",scope:"",status:"done"},{id:"c5",name:"Starret",scope:"",status:"done"}],nutanix:[{id:"n1",name:"Neoenergia Holding Rio",scope:"",status:"done"},{id:"n2",name:"Neoenergia Coelba",scope:"",status:"done"},{id:"n3",name:"Neoenergia Cosern",scope:"",status:"done"},{id:"n4",name:"Bridgestone Berrini",scope:"",status:"done"},{id:"n5",name:"Bridgestone Camaçari",scope:"",status:"done"},{id:"n6",name:"Bridgestone SAE",scope:"",status:"done"},{id:"n7",name:"Bridgestone Expansão SAE",scope:"",status:"done"},{id:"n8",name:"Bridgestone FLOW",scope:"",status:"done"},{id:"n9",name:"Ecorodovias RC",scope:"",status:"done"},{id:"n10",name:"Ecorodovias IM",scope:"",status:"done"},{id:"n11",name:"Tamoios",scope:"",status:"done"},{id:"n12",name:"Bom Jesus",scope:"",status:"done"},{id:"n13",name:"Braskem",scope:"",status:"active"}],freshworks:[{id:"f1",name:"Braskem",scope:"",status:"active"},{id:"f2",name:"Sotreq Seguros",scope:"",status:"done"},{id:"f3",name:"TREQ IA",scope:"",status:"active"},{id:"f4",name:"Allcare",scope:"",status:"done"},{id:"f5",name:"Alfa e Beto Instituto",scope:"",status:"done"},{id:"f6",name:"Aço Tubo",scope:"",status:"done"},{id:"f7",name:"Banco Fibra",scope:"",status:"active"},{id:"f8",name:"UISA",scope:"",status:"active"},{id:"f9",name:"Argo Energia",scope:"",status:"active"}]},arcos:{inauguracoes:[{id:"a1",name:"Inaugurações McDonald's",scope:"68 lojas inauguradas entre 2023 e 2024. Cada loja representando um marco na trajetória — experiências únicas repletas de emoções, onde cada detalhe é pensado com carinho e dedicação. Trabalho em equipe transformando desafios em oportunidades de crescimento e aprendizado.",status:"done",highlight:"68 lojas",period:"2023–2024"}]}};
+
+let data,filter="all",openCards={},collapsedPillars={},addingTo=null,confirmDel=null;
+function load(){try{const s=localStorage.getItem(STORAGE_KEY);data=s?JSON.parse(s):JSON.parse(JSON.stringify(INITIAL))}catch(e){data=JSON.parse(JSON.stringify(INITIAL))}}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));const el=document.querySelector('.save-indicator');if(el){el.classList.add('show');setTimeout(()=>el.classList.remove('show'),800)}}
+function allProjects(){const r=[];for(const[p,projs]of Object.entries(data.populos))projs.forEach(x=>r.push({...x,pillar:p,company:"populos"}));for(const[p,projs]of Object.entries(data.arcos))projs.forEach(x=>r.push({...x,pillar:p,company:"arcos"}));return r}
+function statusMeta(v){return STATUS.find(s=>s.v===v)||STATUS[0]}
+
+function render(){
+const ap=allProjects(),done=ap.filter(p=>p.status==="done").length,active=ap.filter(p=>p.status==="active").length;
+let h=``;
+if(confirmDel){h+=`<div class="confirm-bar"><p>Remover <strong>${confirmDel.name}</strong>?</p><div class="btns"><button class="btn-del" onclick="doRemove()">Remover</button><button class="btn-cancel" onclick="cancelDel()">Cancelar</button></div></div>`}
+h+=`<div class="hero"><div class="avatar">PS</div><div><h1>Pedro Silva</h1><p class="role">project manager · itsm & infrastructure</p></div><span class="save-indicator">salvando...</span></div>`;
+h+=`<p class="bio">Portfólio interativo — clique nos cards para expandir e preencher o escopo. Use os botões para adicionar ou remover projetos.</p>`;
+h+=`<div class="metrics"><div class="metric"><p class="metric-label">total</p><p class="metric-val">${ap.length}</p></div><div class="metric"><p class="metric-label"><span class="dot" style="background:var(--green)"></span>concluídos</p><p class="metric-val">${done}</p></div><div class="metric"><p class="metric-label"><span class="dot" style="background:var(--amber)"></span>em andamento</p><p class="metric-val">${active}</p></div></div>`;
+h+=`<div class="filters">`;
+["all","done","active","planned"].forEach(f=>{const labels={all:"Todos",done:"Concluídos",active:"Em andamento",planned:"Planejamento"};h+=`<button class="${filter===f?"active":""}" onclick="setFilter('${f}')">${labels[f]}</button>`});
+h+=`</div>`;
+h+=`<div class="company-header"><h2>Populos</h2><span class="count">${Object.values(data.populos).flat().length} projetos</span></div>`;
+for(const[pk,projs]of Object.entries(data.populos)){h+=renderPillar("populos",pk,projs)}
+h+=`<div class="company-header arcos"><h2>Arcos Dorados (McDonald's)</h2><span class="count">68 inaugurações</span></div>`;
+for(const[pk,projs]of Object.entries(data.arcos)){h+=renderPillar("arcos",pk,projs)}
+h+=`<div class="footer"><p>pedro silva · portfólio de projetos · 2026</p></div>`;
+document.getElementById("app").innerHTML=h;
+document.querySelectorAll('.scope-input').forEach(el=>{el.addEventListener('input',function(){const c=this.dataset.company,p=this.dataset.pillar,id=this.dataset.id;const proj=data[c][p].find(x=>x.id===id);if(proj){proj.scope=this.value;save()}})});
+if(addingTo){const inp=document.getElementById('add-input');if(inp)inp.focus()}
+}
+
+function renderPillar(company,pk,projs){
+const meta=PILLAR_META[pk]||{label:pk,bg:"var(--bg2)",color:"var(--text2)"};
+const key=company+"-"+pk;
+const collapsed=collapsedPillars[key];
+const filtered=filter==="all"?projs:projs.filter(p=>p.status===filter);
+if(filtered.length===0&&filter!=="all")return"";
+let h=`<div class="pillar"><button class="pillar-header" onclick="togglePillar('${key}')"><span class="pillar-tag" style="background:${meta.bg};color:${meta.color}">${meta.label}</span><span class="pillar-count">${filtered.length} projeto${filtered.length!==1?"s":""}</span><span class="pillar-arrow ${collapsed?"collapsed":""}">▾</span></button>`;
+if(!collapsed){
+h+=`<div class="cards">`;
+filtered.forEach(proj=>{
+const sm=statusMeta(proj.status);
+const isOpen=openCards[proj.id];
+const isArcos=company==="arcos";
+h+=`<div class="card" onclick="toggleCard('${proj.id}')"><div class="card-top"><div style="display:flex;align-items:center;gap:10px;min-width:0"><span class="card-name">${proj.name}</span>`;
+if(isArcos&&proj.highlight)h+=`<span class="highlight-tag" style="background:${meta.bg};color:${meta.color}">${proj.highlight}</span>`;
+h+=`</div><div class="card-right"><span class="status-dot" style="background:${sm.c}"></span><span class="status-label">${sm.l.toLowerCase()}</span><span class="card-arrow ${isOpen?"open":""}">▾</span></div></div>`;
+if(isOpen){
+h+=`<div class="card-detail" onclick="event.stopPropagation()"><div><span class="field-label">status</span><div class="status-btns">`;
+STATUS.forEach(opt=>{h+=`<button class="status-btn ${proj.status===opt.v?"active":""}" onclick="setStatus('${company}','${pk}','${proj.id}','${opt.v}')"><span class="dot" style="background:${opt.c}"></span>${opt.l}</button>`});
+h+=`</div></div><div><span class="field-label">escopo</span><textarea class="scope-input" data-company="${company}" data-pillar="${pk}" data-id="${proj.id}" placeholder="Descreva o escopo do projeto, entregas, tecnologias, resultados...">${proj.scope||""}</textarea></div>`;
+if(isArcos&&proj.period)h+=`<div class="period">período: ${proj.period}</div>`;
+h+=`<div class="card-actions"><button class="remove-btn" onclick="askRemove('${company}','${pk}','${proj.id}','${proj.name.replace(/'/g,"\\'")}')">remover projeto</button></div></div>`;
+}
+h+=`</div>`;
+});
+if(addingTo===key){
+h+=`<div class="add-row"><input class="add-input" id="add-input" placeholder="Nome do projeto..." onkeydown="addKeydown(event,'${company}','${pk}')"><button class="add-confirm" onclick="doAdd('${company}','${pk}')">Adicionar</button><button class="add-cancel" onclick="cancelAdd()">Cancelar</button></div>`;
+}else{
+h+=`<button class="add-btn" onclick="startAdd('${key}')">+ adicionar projeto</button>`;
+}
+h+=`</div>`;
+}
+h+=`</div>`;
+return h;
+}
+
+function toggleCard(id){openCards[id]=!openCards[id];render()}
+function togglePillar(key){collapsedPillars[key]=!collapsedPillars[key];render()}
+function setFilter(f){filter=f;render()}
+function setStatus(c,p,id,v){const proj=data[c][p].find(x=>x.id===id);if(proj){proj.status=v;save();render()}}
+function startAdd(key){addingTo=key;render()}
+function cancelAdd(){addingTo=null;render()}
+function addKeydown(e,c,p){if(e.key==="Enter")doAdd(c,p);if(e.key==="Escape")cancelAdd()}
+function doAdd(c,p){const inp=document.getElementById("add-input");if(!inp||!inp.value.trim())return;const id=p[0]+Date.now();data[c][p].push({id,name:inp.value.trim(),scope:"",status:"planned"});save();addingTo=null;render()}
+function askRemove(c,p,id,name){confirmDel={company:c,pillar:p,id,name};render()}
+function cancelDel(){confirmDel=null;render()}
+function doRemove(){if(!confirmDel)return;data[confirmDel.company][confirmDel.pillar]=data[confirmDel.company][confirmDel.pillar].filter(x=>x.id!==confirmDel.id);save();confirmDel=null;render()}
+
+load();render();
+</script>
+</body>
+</html>
